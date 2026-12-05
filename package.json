@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24 <25" },
+  "engines": {
+    "node": ">=24 <25"
+  },
   "scripts": {
     "dev": "node --use-env-proxy --use-system-ca server.mjs",
     "test": "node --test test/recognition.test.mjs"
@@ -11,7 +13,7 @@
   "dependencies": {
     "dotenv": "17.2.3",
     "express": "5.1.0",
-    "multer": "2.0.2",
-    "sharp": "0.34.5"
+    "multer": "2.5.0",
+    "sharp": "0.35.6"
   }
 }
