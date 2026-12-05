@@ -27,7 +27,7 @@ jobs:
           node-version: "24"
       - name: Build frontend
         env:
-          NUTRITION_API_BASE_URL: ${{ vars.NUTRITION_API_BASE_URL }}
+          NUTRITION_API_BASE_URL: ${{ vars.NUTRITION_API_BASE_URL || 'https://ww-daily-food.onrender.com' }}
         run: node scripts/build-pages.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
@@ -35,3 +35,4 @@ jobs:
           path: dist/pages
       - id: deployment
         uses: actions/deploy-pages@v4
+
