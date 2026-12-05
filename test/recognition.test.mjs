@@ -139,6 +139,7 @@ test("未知或不支持的基准与上游服务异常有明确结果", async ()
   assert.equal(response.status, 502);
   const error = await response.json();
   assert.equal(error.error.code, "RECOGNITION_FAILED");
+  assert.match(error.error.message, /鉴权失败/);
   assert.doesNotMatch(JSON.stringify(error), /private message|test-key/);
 
   globalThis.fetch = async () => { throw new TypeError("network failed"); };

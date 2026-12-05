@@ -198,6 +198,12 @@ app.post("/api/labels/recognize", (req, res, next) => {
     }
     if (!response.ok) {
       console.error(JSON.stringify({ requestId: req.requestId, upstreamStatus: response.status, elapsedMs: Date.now() - started }));
+      if (response.status === 401) {
+        throw new ServiceError(502, "RECOGNITION_FAILED", "识别服务鉴权失败，请检查服务端密钥。");
+      }
+      if (response.status === 402) {
+        throw new ServiceError(502, "RECOGNITION_FAILED", "识别服务额度不足，请检查服务端账户。");
+      }
       throw new ServiceError(502, "RECOGNITION_FAILED", "识别暂不可用，请重试或手动填写。");
     }
     let value;
