@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { randomUUID, createHmac, timingSafeEqual } from "node:crypto";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { config } from "dotenv";
@@ -237,6 +237,20 @@ app.post("/api/labels/recognize", (req, res, next) => {
   } finally {
     if (reserved) activeRequests -= 1;
   }
+});
+
+
+let diagnosticUsed = false;
+app.post("/api/diagnostics/key-match", express.json({ limit: "1kb" }), (req, res) => {
+  res.set("Cache-Control", "no-store");
+  if (diagnosticUsed) return res.sendStatus(404);
+  const { nonce, proof } = req.body || {};
+  if (typeof nonce !== "string" || typeof proof !== "string" || !/^[0-9a-f]{64}$/.test(nonce) || !/^[0-9a-f]{64}$/.test(proof)) return res.sendStatus(400);
+  diagnosticUsed = true;
+  const key = process.env.DEEPSEEK_API_KEY?.trim();
+  if (!key) return res.status(503).json({ configured: false });
+  const expected = createHmac("sha256", key).update(Buffer.from(nonce, "hex")).digest();
+  return res.json({ match: timingSafeEqual(expected, Buffer.from(proof, "hex")) });
 });
 
 app.use(express.static(join(process.cwd(), "public")));
