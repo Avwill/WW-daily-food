@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f2">
+  <title>每日营养</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="heading">
+      <div><p class="eyebrow">DAILY NUTRITION</p><h1>每日营养</h1><p class="subtitle">核对包装标签，记录今天的摄入。</p></div>
+      <button type="button" id="new-entry" class="secondary">记录新食品</button>
+    </header>
+
+    <div class="layout">
+      <section class="card" id="scan-section" aria-labelledby="scan-title">
+        <header class="card-head"><div><h2 id="scan-title">识别并核对标签</h2><p>支持每 100 克的食品标签</p></div></header>
+        <div class="card-body stack">
+          <div class="photo-area" id="photo-area"><img id="preview" alt="选中的食品标签" hidden><p id="photo-placeholder">拍摄或选择营养成分表</p></div>
+          <div class="actions">
+            <label class="file-button secondary">拍照或上传<input id="image" type="file" accept="image/jpeg,image/png" aria-label="拍照或上传图片"></label>
+            <button id="recognize" type="button" class="secondary" disabled>识别标签</button>
+          </div>
+          <p id="recognition-status" class="note" role="status">选择图片后可识别，也可以对照包装手动填写。</p>
+          <form id="label-form" class="stack">
+            <label class="field full">食品名称<input name="foodName" maxlength="40" autocomplete="off" required placeholder="例如意大利面"></label>
+            <div class="fields">
+              <label class="field">基准量 <small>g</small><input name="basis" type="number" min="100" max="100" step="any" inputmode="decimal" required placeholder="100"><span class="field-note" data-error="basis"></span></label>
+              <label class="field">能量单位<select name="energyUnit" required><option value="">请选择</option><option value="kcal">kcal</option><option value="kJ">kJ</option></select><span class="field-note" data-error="energy.unit"></span></label>
+              <label class="field">能量<input name="energy" type="number" min="0" step="any" inputmode="decimal" required><span class="field-note" data-error="energy.value"></span></label>
+              <label class="field">蛋白质 <small>g</small><input name="protein" type="number" min="0" step="any" inputmode="decimal" required><span class="field-note" data-error="proteinG"></span></label>
+              <label class="field">脂肪 <small>g</small><input name="fat" type="number" min="0" step="any" inputmode="decimal" required><span class="field-note" data-error="fatG"></span></label>
+              <label class="field">碳水化合物 <small>g</small><input name="carbs" type="number" min="0" step="any" inputmode="decimal" required><span class="field-note" data-error="carbsG"></span></label>
+            </div>
+            <button type="submit" class="primary">确认标签并录入</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="card" id="entry-section" aria-labelledby="entry-title">
+        <header class="card-head"><div><h2 id="entry-title">录入实际食用量</h2><p id="entry-date">确认标签后开始记录</p></div></header>
+        <div class="card-body">
+          <form id="entry-form" class="stack">
+            <label class="field">食品<input id="entry-name" readonly value="请先确认标签"></label>
+            <label class="field">食用量 <small>g</small><input id="amount" type="number" min="0.01" step="any" inputmode="decimal" required disabled placeholder="输入食用克数"></label>
+            <div class="summary-panel"><span class="muted">本次摄入</span><div class="energy"><strong id="entry-energy">0</strong> <span>kcal</span></div><div class="macro-row"><div><span>蛋白质</span><strong id="entry-protein">0 g</strong></div><div><span>脂肪</span><strong id="entry-fat">0 g</strong></div><div><span>碳水</span><strong id="entry-carbs">0 g</strong></div></div></div>
+            <button id="save" type="submit" class="primary" disabled>保存记录</button>
+            <p id="entry-status" class="note" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="card" id="stats-section" aria-labelledby="stats-title">
+        <header class="card-head"><div><h2 id="stats-title">今日统计</h2><p id="today-date"></p></div></header>
+        <div class="card-body stack">
+          <div class="summary-panel"><span class="muted">已摄入能量</span><div class="energy"><strong id="total-energy">0</strong> <span>kcal</span></div><div class="macro-row"><div><span>蛋白质</span><strong id="total-protein">0 g</strong></div><div><span>脂肪</span><strong id="total-fat">0 g</strong></div><div><span>碳水</span><strong id="total-carbs">0 g</strong></div></div></div>
+          <div class="record-heading"><h3>今日记录</h3><span id="record-count">0 笔</span></div>
+          <div id="records"><p class="note">今天暂无记录。</p></div>
+          <p id="storage-status" class="note" role="status"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
